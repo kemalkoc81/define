@@ -5,364 +5,707 @@
 \paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
 
-\f0\fs24 \cf0 import React, \{ useState, useEffect, useRef \} from 'react';\
-import \{ Camera, Home, BookOpen, User, Crown, Image as ImageIcon, Scan, ChevronRight, Search, Menu, X, Share2, Info \} from 'lucide-react';\
-\
-// --- ANA UYGULAMA B\uc0\u304 LE\u350 EN\u304  ---\
-export default function App() \{\
-  const [activeTab, setActiveTab] = useState('home');\
-  const [showPremiumModal, setShowPremiumModal] = useState(false);\
-\
-  // Sayfa De\uc0\u287 i\u351 tirme Fonksiyonu\
-  const renderContent = () => \{\
-    switch (activeTab) \{\
-      case 'home': return <HomeTab onNavigate=\{setActiveTab\} />;\
-      case 'camera': return <CameraTab setShowPremiumModal=\{setShowPremiumModal\} />;\
-      case 'guide': return <GuideTab setShowPremiumModal=\{setShowPremiumModal\} />;\
-      case 'profile': return <ProfileTab setShowPremiumModal=\{setShowPremiumModal\} />;\
-      default: return <HomeTab onNavigate=\{setActiveTab\} />;\
-    \}\
-  \};\
-\
-  return (\
-    <div className="flex flex-col h-screen bg-neutral-900 text-white font-sans overflow-hidden">\
-      \
-      \{/* \'dcst Header */\}\
-      <header className="bg-neutral-900/90 backdrop-blur-md border-b border-yellow-600/30 p-4 sticky top-0 z-20 flex justify-between items-center shadow-lg">\
-        <div className="flex items-center gap-2">\
-          <div className="w-8 h-8 bg-gradient-to-tr from-yellow-600 to-yellow-300 rounded-lg flex items-center justify-center shadow-yellow-500/20 shadow-lg">\
-            <Scan className="w-5 h-5 text-black" />\
-          </div>\
-          <h1 className="text-xl font-bold bg-gradient-to-r from-yellow-200 to-yellow-600 bg-clip-text text-transparent">\
-            Define Pro\
-          </h1>\
-        </div>\
-        <button \
-          onClick=\{() => setShowPremiumModal(true)\}\
-          className="bg-yellow-600/20 text-yellow-500 px-3 py-1 rounded-full text-xs font-bold border border-yellow-600/50 flex items-center gap-1 hover:bg-yellow-600 hover:text-black transition-all"\
-        >\
-          <Crown className="w-3 h-3" /> VIP\
-        </button>\
-      </header>\
-\
-      \{/* Ana \uc0\u304 \'e7erik Alan\u305  */\}\
-      <main className="flex-1 overflow-y-auto pb-24 scrollbar-hide">\
-        \{renderContent()\}\
-      </main>\
-\
-      \{/* Alt Navigasyon (Tab Bar) */\}\
-      <nav className="bg-neutral-900 border-t border-white/10 fixed bottom-0 w-full z-30 pb-safe">\
-        <div className="flex justify-around items-center h-16">\
-          <NavItem icon=\{Home\} label="Ana Sayfa" isActive=\{activeTab === 'home'\} onClick=\{() => setActiveTab('home')\} />\
-          <NavItem icon=\{BookOpen\} label="Rehber" isActive=\{activeTab === 'guide'\} onClick=\{() => setActiveTab('guide')\} />\
-          \
-          \{/* Ortadaki B\'fcy\'fck Kamera Butonu */\}\
-          <div className="relative -top-5">\
-            <button \
-              onClick=\{() => setActiveTab('camera')\}\
-              className=\{`w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-yellow-600/40 transition-transform active:scale-95 $\{\
-                activeTab === 'camera' \
-                ? 'bg-gradient-to-br from-yellow-400 to-yellow-600 text-black ring-4 ring-neutral-900' \
-                : 'bg-neutral-800 border border-yellow-600/50 text-yellow-500'\
-              \}`\}\
-            >\
-              <Camera size=\{28\} />\
-            </button>\
-          </div>\
-\
-          <NavItem icon=\{Share2\} label="Payla\uc0\u351 " isActive=\{activeTab === 'share'\} onClick=\{() => alert("Uygulama linki kopyaland\u305 !")\} />\
-          <NavItem icon=\{User\} label="Profil" isActive=\{activeTab === 'profile'\} onClick=\{() => setActiveTab('profile')\} />\
-        </div>\
-      </nav>\
-\
-      \{/* Premium Modal (\'d6deme/\'dcyelik Ekran\uc0\u305 ) */\}\
-      \{showPremiumModal && (\
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">\
-          <div className="bg-neutral-800 w-full max-w-sm rounded-2xl border border-yellow-600/30 overflow-hidden shadow-2xl">\
-            <div className="h-32 bg-gradient-to-br from-yellow-700 to-yellow-500 flex items-center justify-center relative">\
-              <button onClick=\{() => setShowPremiumModal(false)\} className="absolute top-4 right-4 bg-black/20 p-1 rounded-full text-white hover:bg-black/40">\
-                <X size=\{20\} />\
-              </button>\
-              <Crown size=\{48\} className="text-white drop-shadow-lg" />\
-            </div>\
-            <div className="p-6 text-center">\
-              <h2 className="text-2xl font-bold text-white mb-2">Define Pro VIP</h2>\
-              <p className="text-gray-400 text-sm mb-6">S\uc0\u305 n\u305 rs\u305 z AI analizi, uzman yorumlar\u305  ve gizli haritalara eri\u351 im kazan\u305 n.</p>\
-              \
-              <ul className="text-left space-y-3 mb-6">\
-                <li className="flex items-center gap-2 text-sm text-gray-300"><Crown size=\{16\} className="text-yellow-500"/> S\uc0\u305 n\u305 rs\u305 z Foto\u287 raf Analizi</li>\
-                <li className="flex items-center gap-2 text-sm text-gray-300"><Crown size=\{16\} className="text-yellow-500"/> Uzman Defineci Deste\uc0\u287 i</li>\
-                <li className="flex items-center gap-2 text-sm text-gray-300"><Crown size=\{16\} className="text-yellow-500"/> Reklams\uc0\u305 z Deneyim</li>\
-              </ul>\
-\
-              <button className="w-full bg-gradient-to-r from-yellow-600 to-yellow-500 text-black font-bold py-3 rounded-xl hover:shadow-lg hover:shadow-yellow-500/20 transition-all">\
-                Hemen Y\'fckselt (\uc0\u8378 49.99/ay)\
-              </button>\
-              <p className="text-xs text-gray-500 mt-4">\uc0\u304 stedi\u287 in zaman iptal et.</p>\
-            </div>\
-          </div>\
-        </div>\
-      )\}\
-\
-    </div>\
-  );\
-\}\
-\
-// --- ALT B\uc0\u304 LE\u350 ENLER ---\
-\
-const NavItem = (\{ icon: Icon, label, isActive, onClick \}) => (\
-  <button \
-    onClick=\{onClick\} \
-    className=\{`flex flex-col items-center justify-center w-16 space-y-1 transition-colors $\{isActive ? 'text-yellow-500' : 'text-gray-500 hover:text-gray-300'\}`\}\
-  >\
-    <Icon size=\{20\} strokeWidth=\{isActive ? 2.5 : 2\} />\
-    <span className="text-[10px] font-medium">\{label\}</span>\
-  </button>\
-);\
-\
-// 1. ANA SAYFA TAB\
-const HomeTab = (\{ onNavigate \}) => (\
-  <div className="p-4 space-y-6">\
-    \{/* Kar\uc0\u351 \u305 lama Kart\u305  */\}\
-    <div className="relative overflow-hidden rounded-2xl bg-neutral-800 border border-yellow-600/20 shadow-lg">\
-      <div className="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>\
-      <div className="p-6 relative z-10">\
-        <h2 className="text-2xl font-bold text-white mb-1">Ho\uc0\u351  Geldin, Avc\u305 .</h2>\
-        <p className="text-gray-400 text-sm mb-4">Bug\'fcn hangi i\uc0\u351 areti \'e7\'f6zmek istersin?</p>\
-        <button \
-          onClick=\{() => onNavigate('camera')\}\
-          className="bg-yellow-600 text-black px-6 py-2.5 rounded-lg font-bold text-sm flex items-center gap-2 hover:bg-yellow-500 transition-colors w-full justify-center"\
-        >\
-          <Camera size=\{18\} />\
-          Hemen Analiz Et\
-        </button>\
-      </div>\
-    </div>\
-\
-    \{/* Kategoriler */\}\
-    <div>\
-      <div className="flex justify-between items-center mb-3">\
-        <h3 className="font-bold text-lg text-gray-200">H\uc0\u305 zl\u305  Eri\u351 im</h3>\
-      </div>\
-      <div className="grid grid-cols-2 gap-3">\
-        <QuickCard title="\uc0\u304 \u351 aret S\'f6zl\'fc\u287 \'fc" icon=\{BookOpen\} color="bg-blue-600" onClick=\{() => onNavigate('guide')\} />\
-        <QuickCard title="Topluluk" icon=\{Share2\} color="bg-purple-600" onClick=\{() => alert('Topluluk yak\uc0\u305 nda a\'e7\u305 lacak!')\} />\
-        <QuickCard title="Haritalar" icon=\{Search\} color="bg-green-600" isLocked=\{true\} />\
-        <QuickCard title="Dedekt\'f6rler" icon=\{Scan\} color="bg-orange-600" />\
-      </div>\
-    </div>\
-\
-    \{/* Haber Ak\uc0\u305 \u351 \u305  (Dinamik \u304 \'e7erik Hissi) */\}\
-    <div>\
-      <h3 className="font-bold text-lg text-gray-200 mb-3">G\'fcncel Haberler</h3>\
-      <div className="space-y-3">\
-        <NewsCard \
-          title="T\'fcm\'fcl\'fcslerde Yeni D\'f6nem" \
-          desc="K\'fclt\'fcr Bakanl\uc0\u305 \u287 \u305  yeni y\'f6netmeli\u287 i yay\u305 nlad\u305 . \u304 \u351 te detaylar..."\
-          date="2 Saat \'d6nce"\
-        />\
-        <NewsCard \
-          title="Ermeni \uc0\u304 \u351 aretleri ve Anlamlar\u305 " \
-          desc="En \'e7ok kar\uc0\u305 \u351 t\u305 r\u305 lan 5 i\u351 aretin detayl\u305  analizi."\
-          date="D\'fcn"\
-        />\
-      </div>\
-    </div>\
-  </div>\
-);\
-\
-const QuickCard = (\{ title, icon: Icon, color, onClick, isLocked \}) => (\
-  <button \
-    onClick=\{onClick\}\
-    className="bg-neutral-800 p-4 rounded-xl border border-white/5 flex flex-col items-center justify-center gap-3 hover:bg-neutral-750 transition-colors relative group active:scale-95"\
-  >\
-    \{isLocked && (\
-      <div className="absolute top-2 right-2 bg-black/50 p-1 rounded-full">\
-        <Crown size=\{12\} className="text-yellow-500" />\
-      </div>\
-    )\}\
-    <div className=\{`w-10 h-10 $\{color\} rounded-full flex items-center justify-center text-white shadow-lg`\}>\
-      <Icon size=\{20\} />\
-    </div>\
-    <span className="text-xs font-medium text-gray-300">\{title\}</span>\
-  </button>\
-);\
-\
-const NewsCard = (\{ title, desc, date \}) => (\
-  <div className="bg-neutral-800 p-3 rounded-xl border border-white/5 flex gap-3 cursor-pointer hover:bg-neutral-750">\
-    <div className="w-16 h-16 bg-neutral-700 rounded-lg flex-shrink-0 flex items-center justify-center">\
-      <ImageIcon size=\{24\} className="text-gray-500" />\
-    </div>\
-    <div className="flex-1">\
-      <h4 className="font-bold text-sm text-gray-200 line-clamp-1">\{title\}</h4>\
-      <p className="text-xs text-gray-400 line-clamp-2 mt-1">\{desc\}</p>\
-      <span className="text-[10px] text-yellow-600 mt-2 block font-medium">\{date\}</span>\
-    </div>\
-  </div>\
-);\
-\
-// 2. KAMERA / AI TABI\
-const CameraTab = (\{ setShowPremiumModal \}) => \{\
-  const [isAnalyzing, setIsAnalyzing] = useState(false);\
-  const [result, setResult] = useState(null);\
-  const videoRef = useRef(null);\
-\
-  const startAnalysis = () => \{\
-    setIsAnalyzing(true);\
-    // Sim\'fclasyon: 2 saniye sonra sonu\'e7 g\'f6ster\
-    setTimeout(() => \{\
-      setIsAnalyzing(false);\
-      setResult(\{\
-        name: "Oyma \uc0\u304 \u351 areti (Kare)",\
-        confidence: 89,\
-        desc: "Bu i\uc0\u351 aret genellikle oda mezar\u305  veya mahzen giri\u351 ini temsil edebilir. \'c7evredeki kayal\u305 k alanlar\u305  kontrol ediniz.",\
-        isPremium: false\
-      \});\
-    \}, 2000);\
-  \};\
-\
-  return (\
-    <div className="h-full flex flex-col p-4">\
-      \{/* Kamera Alan\uc0\u305  */\}\
-      <div className="flex-1 bg-black rounded-2xl overflow-hidden relative border border-gray-800 shadow-2xl">\
-        \{!result ? (\
-          <>\
-            <div className="absolute inset-0 flex items-center justify-center">\
-              <p className="text-gray-500 text-sm">Kamera \'d6nizleme</p>\
-              \{/* Not: Ger\'e7ek app'te buraya video stream gelecek */\}\
-            </div>\
-            \
-            \{/* Tarama Efekti */\}\
-            \{isAnalyzing && (\
-              <div className="absolute inset-0 bg-yellow-500/10 z-10 animate-pulse flex items-center justify-center">\
-                <div className="w-full h-1 bg-yellow-500 shadow-[0_0_15px_rgba(234,179,8,0.8)] absolute top-0 animate-[scan_2s_ease-in-out_infinite]"></div>\
-                <span className="bg-black/70 px-4 py-2 rounded-full text-yellow-500 text-sm font-bold backdrop-blur-md border border-yellow-500/30">\
-                  Analiz Ediliyor...\
-                </span>\
-              </div>\
-            )\}\
-\
-            \{/* Kamera UI */\}\
-            <div className="absolute bottom-6 w-full flex justify-center items-center gap-6 z-20">\
-              <button className="p-3 bg-black/40 rounded-full text-white backdrop-blur-sm hover:bg-black/60">\
-                <ImageIcon size=\{24\} />\
-              </button>\
-              <button \
-                onClick=\{startAnalysis\}\
-                className="w-16 h-16 rounded-full border-4 border-white flex items-center justify-center bg-transparent hover:bg-white/10 transition-all active:scale-90"\
-              >\
-                <div className="w-12 h-12 bg-yellow-500 rounded-full border-2 border-black"></div>\
-              </button>\
-              <button className="p-3 bg-black/40 rounded-full text-white backdrop-blur-sm hover:bg-black/60">\
-                <Info size=\{24\} />\
-              </button>\
-            </div>\
-          </>\
-        ) : (\
-          // SONU\'c7 EKRANI\
-          <div className="absolute inset-0 bg-neutral-900 p-6 flex flex-col items-center justify-center text-center animate-in fade-in slide-in-from-bottom-4">\
-            <div className="w-24 h-24 bg-green-500/20 rounded-full flex items-center justify-center mb-4 border border-green-500/50">\
-               <Scan size=\{40\} className="text-green-500" />\
-            </div>\
-            <h2 className="text-2xl font-bold text-white mb-1">% \{result.confidence\} E\uc0\u351 le\u351 me</h2>\
-            <h3 className="text-xl text-yellow-500 font-bold mb-4">\{result.name\}</h3>\
-            \
-            <div className="bg-neutral-800 p-4 rounded-xl border border-white/10 mb-6 text-left w-full">\
-              <p className="text-gray-300 text-sm leading-relaxed">\{result.desc\}</p>\
-            </div>\
-\
-            <button \
-              onClick=\{() => setShowPremiumModal(true)\}\
-              className="w-full bg-gradient-to-r from-yellow-700 to-yellow-600 p-4 rounded-xl font-bold mb-3 flex items-center justify-center gap-2"\
-            >\
-              <Crown size=\{18\} />\
-              Detayl\uc0\u305  Rapor Al (VIP)\
-            </button>\
-            \
-            <button \
-              onClick=\{() => setResult(null)\}\
-              className="text-gray-400 text-sm hover:text-white mt-2"\
-            >\
-              Yeni Tarama Yap\
-            </button>\
-          </div>\
-        )\}\
-      </div>\
-      <p className="text-center text-xs text-gray-500 mt-3">Yapay zeka yan\uc0\u305 labilir. L\'fctfen uzman g\'f6r\'fc\u351 \'fc de al\u305 n\u305 z.</p>\
-    </div>\
-  );\
-\};\
-\
-// 3. REHBER TABI\
-const GuideTab = (\{ setShowPremiumModal \}) => (\
-  <div className="p-4 space-y-4">\
-    <div className="bg-gradient-to-r from-blue-900 to-neutral-900 p-6 rounded-xl border border-blue-500/30 flex justify-between items-center">\
-      <div>\
-        <h3 className="font-bold text-lg">\uc0\u304 \u351 aret K\'fct\'fcphanesi</h3>\
-        <p className="text-xs text-blue-200 mt-1">1,500+ \uc0\u304 \u351 aret ve Anlam\u305 </p>\
-      </div>\
-      <BookOpen size=\{32\} className="text-blue-400 opacity-50" />\
-    </div>\
-\
-    <div className="space-y-2">\
-      \{['Oyma \uc0\u304 \u351 aretleri', 'Hayvan Fig\'fcrleri', 'Mezar Yap\u305 lar\u305 ', 'Do\u287 al Olu\u351 umlar', 'Tuzakl\u305  \u304 \u351 aretler (VIP)'].map((item, i) => (\
-        <button \
-          key=\{i\}\
-          onClick=\{() => i === 4 ? setShowPremiumModal(true) : null\}\
-          className="w-full bg-neutral-800 p-4 rounded-lg flex items-center justify-between hover:bg-neutral-700 transition-colors border border-white/5"\
-        >\
-          <div className="flex items-center gap-3">\
-            <span className="w-8 h-8 rounded-full bg-neutral-700 flex items-center justify-center text-xs font-bold text-gray-400">\
-              \{i+1\}\
-            </span>\
-            <span className=\{i === 4 ? "text-yellow-500 font-bold" : "text-gray-200"\}>\{item\}</span>\
-          </div>\
-          \{i === 4 ? <Crown size=\{16\} className="text-yellow-500" /> : <ChevronRight size=\{16\} className="text-gray-500" />\}\
-        </button>\
-      ))\}\
-    </div>\
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="tr">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Define Pro - \uc0\u304 \u351 aret Analiz</title>\
     \
-    \{/* Reklam Alan\uc0\u305  Sim\'fclasyonu */\}\
-    <div className="w-full h-24 bg-neutral-800 border-2 border-dashed border-neutral-700 rounded-xl flex items-center justify-center flex-col mt-6">\
-      <span className="text-xs text-gray-500 font-bold">REKLAM ALANI</span>\
-      <span className="text-[10px] text-gray-600">Google AdSense Buraya Gelecek</span>\
-    </div>\
-  </div>\
-);\
+    <!-- Teachable Machine ve FontAwesome K\'fct\'fcphaneleri -->\
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">\
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>\
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>\
+    \
+    <!-- PWA Meta Ayarlar\uc0\u305  -->\
+    <meta name="theme-color" content="#1a1a1a">\
+    <meta name="apple-mobile-web-app-capable" content="yes">\
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\
+    <link rel="manifest" href="./manifest.json"> <!-- Yerel \'e7al\uc0\u305 \u351 t\u305 rma i\'e7in manifesto linki -->\
 \
-// 4. PROFIL TABI\
-const ProfileTab = (\{ setShowPremiumModal \}) => (\
-  <div className="p-4">\
-    <div className="flex items-center gap-4 mb-8">\
-      <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-yellow-500 to-yellow-700 p-1">\
-        <div className="w-full h-full rounded-full bg-neutral-800 flex items-center justify-center">\
-          <User size=\{32\} className="text-gray-400" />\
-        </div>\
-      </div>\
-      <div>\
-        <h2 className="text-xl font-bold">Misafir Kullan\uc0\u305 c\u305 </h2>\
-        <button onClick=\{() => setShowPremiumModal(true)\} className="text-yellow-500 text-sm font-medium flex items-center gap-1 mt-1">\
-          <Crown size=\{12\} /> Pro \'dcyeli\uc0\u287 e Ge\'e7\
+    <style>\
+        /* CSS Ba\uc0\u351 lang\u305 c\u305 : Saf CSS ile mobil odakl\u305 , modern tasar\u305 m */\
+        :root \{\
+            --gold: #d4af37;\
+            --dark: #1a1a1a;\
+            --darker: #0f0f0f;\
+            --text: #e0e0e0;\
+            --light-text: #a0a0a0;\
+        \}\
+\
+        body \{\
+            margin: 0;\
+            padding: 0;\
+            font-family: 'Inter', sans-serif;\
+            background-color: var(--darker);\
+            color: var(--text);\
+            padding-bottom: 70px;\
+            -webkit-tap-highlight-color: transparent;\
+        \}\
+        \
+        /* Genel Konteyner ve Animasyon */\
+        .container \{\
+            padding: 20px;\
+            max-width: 600px;\
+            margin: 0 auto;\
+        \}\
+\
+        .tab-content \{\
+            display: none;\
+            animation: fadeIn 0.3s ease-in-out;\
+        \}\
+        .tab-content.active \{\
+            display: block;\
+        \}\
+\
+        @keyframes fadeIn \{\
+            from \{ opacity: 0; transform: translateY(10px); \}\
+            to \{ opacity: 1; transform: translateY(0); \}\
+        \}\
+\
+        /* Ba\uc0\u351 l\u305 k Alan\u305  */\
+        header \{\
+            background: var(--dark);\
+            padding: 15px 20px;\
+            border-bottom: 1px solid var(--gold);\
+            position: sticky;\
+            top: 0;\
+            z-index: 100;\
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);\
+            display: flex;\
+            justify-content: space-between;\
+            align-items: center;\
+        \}\
+        header h1 \{\
+            margin: 0;\
+            font-size: 20px;\
+            color: var(--gold);\
+            text-transform: uppercase;\
+            letter-spacing: 1.5px;\
+            display: flex;\
+            align-items: center;\
+            gap: 8px;\
+        \}\
+\
+        .vip-button \{\
+            background-color: var(--gold);\
+            color: var(--darker);\
+            padding: 5px 12px;\
+            border-radius: 20px;\
+            font-size: 12px;\
+            font-weight: bold;\
+            text-decoration: none;\
+            display: flex;\
+            align-items: center;\
+            gap: 5px;\
+            cursor: pointer;\
+            box-shadow: 0 2px 5px rgba(212,175,55,0.3);\
+            border: none;\
+        \}\
+\
+        /* Ana Sayfa Kart\uc0\u305  */\
+        .welcome-card \{\
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);\
+            border: 1px solid #333;\
+            border-radius: 15px;\
+            padding: 25px;\
+            text-align: center;\
+            margin-bottom: 20px;\
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);\
+        \}\
+        .welcome-card h2 \{\
+            font-size: 22px;\
+            color: var(--gold);\
+            margin-bottom: 5px;\
+        \}\
+        .welcome-card .analyze-button \{\
+            background-color: var(--gold);\
+            color: var(--darker);\
+            padding: 12px 25px;\
+            border-radius: 30px;\
+            font-size: 16px;\
+            font-weight: bold;\
+            display: inline-flex;\
+            align-items: center;\
+            gap: 10px;\
+            transition: transform 0.2s ease;\
+            cursor: pointer;\
+            border: none;\
+        \}\
+        \
+        /* H\uc0\u305 zl\u305  Eri\u351 im Izgaras\u305  */\
+        .section-title \{\
+            font-size: 18px;\
+            font-weight: bold;\
+            color: var(--text);\
+            margin-bottom: 15px;\
+            border-left: 3px solid var(--gold);\
+            padding-left: 10px;\
+        \}\
+        .quick-grid \{\
+            display: grid;\
+            grid-template-columns: repeat(2, 1fr);\
+            gap: 15px;\
+        \}\
+        .quick-item \{\
+            background-color: var(--dark);\
+            padding: 20px;\
+            border-radius: 12px;\
+            text-align: center;\
+            color: var(--text);\
+            display: flex;\
+            flex-direction: column;\
+            align-items: center;\
+            justify-content: center;\
+            transition: all 0.2s ease;\
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);\
+            border: 1px solid #333;\
+            position: relative;\
+            cursor: pointer;\
+        \}\
+        .quick-item i \{\
+            font-size: 28px;\
+            color: var(--gold);\
+            margin-bottom: 10px;\
+        \}\
+        .quick-item.locked .icon-overlay \{\
+            position: absolute;\
+            top: 0; left: 0; right: 0; bottom: 0;\
+            background-color: rgba(0,0,0,0.6);\
+            border-radius: 12px;\
+            display: flex;\
+            align-items: center;\
+            justify-content: center;\
+            color: var(--gold);\
+            font-size: 20px;\
+        \}\
+        \
+        /* Kamera/AI Analiz Alan\uc0\u305  */\
+        .camera-wrapper \{\
+            background-color: var(--dark);\
+            border-radius: 15px;\
+            padding: 10px;\
+            border: 1px solid #333;\
+            min-height: 350px;\
+            display: flex;\
+            flex-direction: column;\
+            align-items: center;\
+            justify-content: center;\
+            overflow: hidden;\
+        \}\
+        .camera-feed \{\
+            width: 100%;\
+            max-width: 320px;\
+            height: 320px;\
+            background-color: black;\
+            border-radius: 10px;\
+            display: flex;\
+            align-items: center;\
+            justify-content: center;\
+            margin-bottom: 15px;\
+            position: relative;\
+            overflow: hidden;\
+        \}\
+        .camera-feed video, .camera-feed canvas \{\
+            position: absolute;\
+            top: 0; left: 0;\
+            width: 100%;\
+            height: 100%;\
+            object-fit: cover;\
+            border-radius: 10px;\
+        \}\
+        .camera-btn \{\
+            background-color: var(--gold);\
+            color: var(--darker);\
+            border: none;\
+            padding: 10px 20px;\
+            border-radius: 25px;\
+            font-weight: bold;\
+            cursor: pointer;\
+            transition: background-color 0.2s ease;\
+            display: flex;\
+            align-items: center;\
+            gap: 8px;\
+        \}\
+\
+        .prediction-results \{\
+            width: 100%;\
+            max-width: 320px;\
+            background-color: #2a2a2a;\
+            border-radius: 10px;\
+            padding: 15px;\
+            margin-top: 20px;\
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.5);\
+            text-align: left;\
+        \}\
+        .prediction-item \{\
+            display: flex;\
+            justify-content: space-between;\
+            align-items: center;\
+            padding: 8px 0;\
+            border-bottom: 1px solid #333;\
+            font-size: 15px;\
+        \}\
+        .prediction-item:last-child \{ border-bottom: none; \}\
+\
+        /* Alt Navigasyon (Tab Bar) */\
+        .bottom-nav \{\
+            position: fixed;\
+            bottom: 0;\
+            width: 100%;\
+            background-color: var(--dark);\
+            border-top: 1px solid #333;\
+            display: flex;\
+            justify-content: space-around;\
+            padding: 10px 0;\
+            z-index: 1000;\
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.3);\
+        \}\
+        .nav-item \{\
+            display: flex;\
+            flex-direction: column;\
+            align-items: center;\
+            justify-content: center;\
+            color: var(--light-text);\
+            text-decoration: none;\
+            font-size: 11px;\
+            font-weight: 500;\
+            transition: color 0.2s ease;\
+            cursor: pointer;\
+        \}\
+        .nav-item i \{\
+            font-size: 20px;\
+            margin-bottom: 4px;\
+        \}\
+        .nav-item.active \{\
+            color: var(--gold);\
+        \}\
+\
+        /* VIP Modal */\
+        .vip-modal-overlay \{\
+            position: fixed;\
+            top: 0; left: 0; width: 100%; height: 100%;\
+            background-color: rgba(0, 0, 0, 0.8);\
+            backdrop-filter: blur(5px);\
+            display: none; /* Varsay\uc0\u305 lan olarak gizli */\
+            justify-content: center;\
+            align-items: center;\
+            z-index: 2000;\
+        \}\
+        .vip-modal \{\
+            background-color: #2a2a2a;\
+            border: 1px solid var(--gold);\
+            border-radius: 15px;\
+            padding: 30px;\
+            width: 90%; max-width: 400px;\
+            text-align: center;\
+            box-shadow: 0 5px 25px rgba(0,0,0,0.7);\
+            position: relative;\
+        \}\
+        .vip-modal h2 \{ color: var(--gold); font-size: 24px; margin-bottom: 10px; \}\
+        .vip-modal ul \{ list-style: none; padding: 0; margin-bottom: 25px; text-align: left; \}\
+        .vip-modal ul li \{ color: var(--text); font-size: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; \}\
+        .vip-modal ul li i \{ color: var(--gold); font-size: 18px; \}\
+        .vip-modal .buy-button \{\
+            background-color: var(--gold);\
+            color: var(--darker);\
+            padding: 15px 30px;\
+            border-radius: 30px;\
+            font-size: 18px;\
+            font-weight: bold;\
+            display: block; width: 100%;\
+            border: none;\
+            cursor: pointer;\
+        \}\
+        .vip-modal .close-button \{\
+            position: absolute; top: 15px; right: 15px;\
+            background: none; border: none; color: var(--light-text);\
+            font-size: 24px; cursor: pointer;\
+        \}\
+        \
+        /* Rehber Detay \'d6\uc0\u287 esi Stili */\
+        .guide-item \{\
+            background-color: var(--dark);\
+            color: var(--text);\
+            padding: 15px;\
+            border: 1px solid #333;\
+            border-radius: 12px;\
+            margin-bottom: 10px;\
+            display: flex;\
+            justify-content: space-between;\
+            align-items: center;\
+            font-size: 16px;\
+            cursor: pointer;\
+            width: 100%;\
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);\
+            transition: background-color 0.1s;\
+        \}\
+        .guide-item span \{\
+            display: flex;\
+            align-items: center;\
+            gap: 10px;\
+            font-weight: 500;\
+        \}\
+\
+        .profile-card \{\
+            background: var(--dark);\
+            border: 1px solid #333;\
+            border-radius: 15px;\
+            padding: 25px;\
+            text-align: center;\
+            margin-bottom: 20px;\
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);\
+        \}\
+        .profile-card i \{\
+            font-size: 60px;\
+            color: var(--gold);\
+            margin-bottom: 10px;\
+        \}\
+        .profile-card h2 \{\
+            margin: 5px 0;\
+            color: var(--text);\
+        \}\
+        .profile-card p \{\
+            color: var(--light-text);\
+            font-size: 14px;\
+        \}\
+\
+        .profile-menu-item \{\
+            background-color: var(--dark);\
+            color: var(--text);\
+            padding: 15px;\
+            border: 1px solid #333;\
+            border-radius: 12px;\
+            margin-bottom: 10px;\
+            display: flex;\
+            justify-content: space-between;\
+            align-items: center;\
+            font-size: 16px;\
+            cursor: pointer;\
+            width: 100%;\
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);\
+            transition: background-color 0.1s;\
+        \}\
+        .profile-menu-item span \{\
+            display: flex;\
+            align-items: center;\
+            gap: 10px;\
+            font-weight: 500;\
+        \}\
+    </style>\
+</head>\
+<body>\
+\
+    <header>\
+        <h1><i class="fas fa-gem"></i> Define Pro</h1>\
+        <button class="vip-button" onclick="showVipModal(true)">\
+            <i class="fas fa-crown"></i> VIP\
         </button>\
-      </div>\
+    </header>\
+\
+    <div class="container">\
+        <!-- ANA SAYFA -->\
+        <div id="home-tab" class="tab-content active">\
+            <div class="welcome-card">\
+                <h2>Define \uc0\u304 \u351 aretleri Analiz</h2>\
+                <p style="color:var(--light-text);">Yapay zeka ile i\uc0\u351 aretleri an\u305 nda \'e7\'f6z!</p>\
+                <button class="analyze-button" onclick="showTab('camera-tab'); initCamera();">\
+                    <i class="fas fa-camera"></i> Hemen Analiz Et\
+                </button>\
+            </div>\
+\
+            <div class="grid-section">\
+                <h3 class="section-title">H\uc0\u305 zl\u305  Eri\u351 im</h3>\
+                <div class="quick-grid">\
+                    <button class="quick-item" onclick="showTab('guide-tab')">\
+                        <i class="fas fa-book-open"></i>\
+                        <h3>\uc0\u304 \u351 aret Rehberi</h3>\
+                    </button>\
+                    <button class="quick-item" onclick="showCustomAlert('Topluluk \'f6zelli\uc0\u287 i yak\u305 nda eklenecek!')">\
+                        <i class="fas fa-users"></i>\
+                        <h3>Topluluk</h3>\
+                    </button>\
+                    <button class="quick-item locked" onclick="showVipModal(true)">\
+                        <span class="icon-overlay"><i class="fas fa-lock"></i></span>\
+                        <i class="fas fa-map"></i>\
+                        <h3>Haritalar</h3>\
+                    </button>\
+                    <button class="quick-item" onclick="showCustomAlert('Dedekt\'f6r bilgileri yak\uc0\u305 nda eklenecek!')">\
+                        <i class="fas fa-compass"></i>\
+                        <h3>Dedekt\'f6rler</h3>\
+                    </button>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- KAMERA / AI TABI -->\
+        <div id="camera-tab" class="tab-content">\
+            <h3 class="section-title">Yapay Zeka Analizi</h3>\
+            <p style="color:var(--light-text); font-size:14px; text-align:center; margin-bottom:20px;">Kameray\uc0\u305  i\u351 arete tutun veya foto\u287 raf y\'fckleyin.</p>\
+\
+            <div class="camera-wrapper">\
+                <div class="camera-feed" id="webcam-container">\
+                    <span id="initial-message" style="color:var(--light-text);">Kameray\uc0\u305  a\'e7mak i\'e7in butona bas\u305 n.</span>\
+                    <video id="webcam" style="display:none;"></video>\
+                    <canvas id="canvas" style="display:none;"></canvas>\
+                </div>\
+                \
+                <div class="camera-controls">\
+                    <button id="camera-init-btn" class="camera-btn" onclick="initCamera()"><i class="fas fa-play"></i> Kameray\uc0\u305  A\'e7</button>\
+                    <button id="camera-stop-btn" class="camera-btn" onclick="stopCamera()" style="display:none; background-color: #cc0000;"><i class="fas fa-stop"></i> Durdur</button>\
+                </div>\
+                <div class="camera-status" id="camera-status">Model y\'fckleniyor...</div>\
+                \
+                <div class="prediction-results" id="label-container" style="display:none;">\
+                    <!-- Tahmin sonu\'e7lar\uc0\u305  buraya gelecek -->\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- REHBER TABI -->\
+        <div id="guide-tab" class="tab-content">\
+            <h3 class="section-title">\uc0\u304 \u351 aret Rehberi</h3>\
+            <p style="color:var(--light-text); font-size:14px; text-align:center; margin-bottom:20px;">Pop\'fcler define i\uc0\u351 aretleri ve anlamlar\u305 .</p>\
+            \
+            <!-- Rehber Listesi -->\
+            <button class="guide-item" onclick="showCustomAlert('Oyma \uc0\u304 \u351 aretleri detaylar\u305  yak\u305 nda!')">\
+                <span><i class="fas fa-dot-circle" style="color:var(--gold);"></i> Oyma \uc0\u304 \u351 aretleri</span>\
+                <i class="fas fa-chevron-right"></i>\
+            </button>\
+            <button class="guide-item" onclick="showCustomAlert('Hayvan Fig\'fcrleri detaylar\uc0\u305  yak\u305 nda!')">\
+                <span><i class="fas fa-paw" style="color:var(--gold);"></i> Hayvan Fig\'fcrleri</span>\
+                <i class="fas fa-chevron-right"></i>\
+            </button>\
+            <button class="guide-item" onclick="showCustomAlert('Mezar Yap\uc0\u305 lar\u305  detaylar\u305  yak\u305 nda!')">\
+                <span><i class="fas fa-skull" style="color:var(--gold);"></i> Mezar Yap\uc0\u305 lar\u305 </span>\
+                <i class="fas fa-chevron-right"></i>\
+            </button>\
+            <button class="guide-item locked" onclick="showVipModal(true)">\
+                <span><i class="fas fa-lock" style="color:var(--gold);"></i> Gizli \uc0\u304 \u351 aretler</span>\
+                <i class="fas fa-crown" style="color:var(--gold);"></i>\
+            </button>\
+        </div>\
+\
+        <!-- PROFIL TABI -->\
+        <div id="profile-tab" class="tab-content">\
+            <h3 class="section-title">Profilim</h3>\
+            <div class="profile-card">\
+                <i class="fas fa-user-circle"></i>\
+                <h2>Misafir Kullan\uc0\u305 c\u305 </h2>\
+                <p>\'dcyeli\uc0\u287 inizi y\'fckseltin ve t\'fcm \'f6zelliklere eri\u351 in.</p>\
+            </div>\
+\
+            <button class="profile-menu-item" onclick="showVipModal(true)">\
+                <span><i class="fas fa-crown" style="color:var(--gold);"></i> Pro \'dcyeli\uc0\u287 e Ge\'e7</span>\
+                <i class="fas fa-chevron-right"></i>\
+            </button>\
+            <button class="profile-menu-item" onclick="showCustomAlert('Ayarlar yak\uc0\u305 nda eklenecek.')">\
+                <span><i class="fas fa-cog"></i> Ayarlar</span>\
+                <i class="fas fa-chevron-right"></i>\
+            </button>\
+            <button class="profile-menu-item" onclick="showCustomAlert('Uygulamadan \'e7\uc0\u305 k\u305 \u351  yap\u305 ld\u305 .')">\
+                <span><i class="fas fa-sign-out-alt" style="color:#cc0000;"></i> \'c7\uc0\u305 k\u305 \u351  Yap</span>\
+            </button>\
+        </div>\
     </div>\
 \
-    <div className="bg-neutral-800 rounded-xl overflow-hidden border border-white/5">\
-      <ProfileItem icon=\{Share2\} text="Arkada\uc0\u351 lar\u305 n\u305  Davet Et" />\
-      <ProfileItem icon=\{Info\} text="Hakk\uc0\u305 m\u305 zda" />\
-      <div className="h-px bg-white/5 mx-4"></div>\
-      <ProfileItem icon=\{Menu\} text="Ayarlar" />\
-      <button className="w-full p-4 text-left text-red-400 hover:bg-white/5 text-sm font-medium flex items-center gap-3">\
-        \'c7\uc0\u305 k\u305 \u351  Yap\
-      </button>\
-    </div>\
-  </div>\
-);\
+    <!-- ALT NAV\uc0\u304 GASYON (TAB BAR) -->\
+    <nav class="bottom-nav">\
+        <button class="nav-item active" data-tab="home-tab" onclick="showTab('home-tab');"><i class="fas fa-home"></i> Ana Sayfa</button>\
+        <button class="nav-item" data-tab="guide-tab" onclick="showTab('guide-tab');"><i class="fas fa-book-open"></i> Rehber</button>\
+        <button class="nav-item camera-nav" data-tab="camera-tab" onclick="showTab('camera-tab'); initCamera();"><i class="fas fa-camera" style="font-size: 24px; position:relative; top: 2px;"></i></button>\
+        <button class="nav-item" data-tab="share-tab" onclick="showCustomAlert('Uygulama linki kopyaland\uc0\u305 !');"><i class="fas fa-share-alt"></i> Payla\u351 </button>\
+        <button class="nav-item" data-tab="profile-tab" onclick="showTab('profile-tab');"><i class="fas fa-user"></i> Profil</button>\
+    </nav>\
 \
-const ProfileItem = (\{ icon: Icon, text \}) => (\
-  <button className="w-full p-4 flex items-center gap-3 hover:bg-white/5 transition-colors">\
-    <Icon size=\{18\} className="text-gray-400" />\
-    <span className="text-sm text-gray-200">\{text\}</span>\
-    <ChevronRight size=\{16\} className="text-gray-500 ml-auto" />\
-  </button>\
-);}
+    <!-- VIP MODAL (Popup) -->\
+    <div id="vip-modal-overlay" class="vip-modal-overlay" onclick="showVipModal(false)">\
+        <div class="vip-modal" onclick="event.stopPropagation()">\
+            <button class="close-button" onclick="showVipModal(false)"><i class="fas fa-times"></i></button>\
+            <i class="fas fa-crown" style="font-size: 40px; color: var(--gold); margin-bottom: 10px;"></i>\
+            <h2>Define Pro VIP</h2>\
+            <p>S\uc0\u305 n\u305 rs\u305 z analiz ve uzman raporlar\u305 na eri\u351 im.</p>\
+            \
+            <ul>\
+                <li><i class="fas fa-check"></i> S\uc0\u305 n\u305 rs\u305 z Foto\u287 raf Analizi</li>\
+                <li><i class="fas fa-check"></i> Uzman Defineci Deste\uc0\u287 i</li>\
+                <li><i class="fas fa-check"></i> Reklams\uc0\u305 z Deneyim</li>\
+            </ul>\
+\
+            <button class="buy-button" onclick="showCustomAlert('\'d6deme sayfas\uc0\u305 na y\'f6nlendiriliyorsunuz.')">\
+                Hemen Y\'fckselt (\uc0\u8378 49.99/ay)\
+            </button>\
+        </div>\
+    </div>\
+\
+    <!-- \'d6ZEL ALERT/MESAJ KUTUSU -->\
+    <div id="custom-alert-overlay" class="vip-modal-overlay" onclick="hideCustomAlert()">\
+        <div class="vip-modal" onclick="event.stopPropagation()" style="max-width: 300px; padding: 20px;">\
+            <p id="custom-alert-message" style="margin-bottom: 20px; color: var(--text);"></p>\
+            <button class="buy-button" style="padding: 10px 20px; font-size: 16px;" onclick="hideCustomAlert()">Tamam</button>\
+        </div>\
+    </div>\
+\
+\
+    <script>\
+        // JS Ba\uc0\u351 lang\u305 c\u305 : T\'fcm uygulama mant\u305 \u287 \u305  burada\
+        let model, webcam, maxPredictions;\
+        \
+        // ***********************************************************************************\
+        // !!! KES\uc0\u304 NL\u304 KLE D\'dcZELT\u304 LMES\u304  GEREKEN KISIM !!!\
+        // BU URL'Y\uc0\u304  KEND\u304  TEACHABLE MACHINE MODEL\u304 N\u304 Z\u304 N YAYINLANMI\u350  L\u304 NK\u304  \u304 LE DE\u286 \u304 \u350 T\u304 R\u304 N.\
+        // E\uc0\u286 ER BU L\u304 NK D\'dcZELT\u304 LMEZSE, 404 HATASI ALMAYA DEVAM EDECEKS\u304 N\u304 Z.\
+        // \'d6rn: "https://teachablemachine.withgoogle.com/models/SizinModelKimliginiz/model.json"\
+        // ***********************************************************************************\
+        const MODEL_URL = "https://teachablemachine.withgoogle.com/models/ornekmodelID/model.json"; \
+        \
+        const size = 200; // Modelin bekledi\uc0\u287 i g\'f6r\'fcnt\'fc boyutu\
+\
+        // 1. TABS VE MODAL Y\'d6NET\uc0\u304 M\u304 \
+        function showTab(tabId) \{\
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));\
+            document.getElementById(tabId).classList.add('active');\
+            \
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));\
+            document.querySelector(`.nav-item[data-tab="$\{tabId\}"]`)?.classList.add('active');\
+            \
+            // Kamera sekmesinden \'e7\uc0\u305 k\u305 nca kameray\u305  durdur\
+            if (tabId !== 'camera-tab') \{\
+                stopCamera();\
+            \} else \{\
+                // Kamera sekmesine girildi\uc0\u287 inde modelin y\'fckl\'fc oldu\u287 unu kontrol et\
+                if (!model) loadModel();\
+            \}\
+        \}\
+\
+        function showVipModal(show) \{\
+            document.getElementById('vip-modal-overlay').style.display = show ? 'flex' : 'none';\
+        \}\
+\
+        function showCustomAlert(message) \{\
+            document.getElementById('custom-alert-message').innerText = message;\
+            document.getElementById('custom-alert-overlay').style.display = 'flex';\
+        \}\
+\
+        function hideCustomAlert() \{\
+            document.getElementById('custom-alert-overlay').style.display = 'none';\
+        \}\
+        \
+        // Ba\uc0\u351 lang\u305 \'e7ta Ana Sayfay\u305  G\'f6ster\
+        document.addEventListener('DOMContentLoaded', () => \{\
+            showTab('home-tab');\
+            loadModel(); // Model y\'fcklemesini arka planda ba\uc0\u351 lat\
+        \});\
+        \
+        // 2. TEACHABLE MACHINE ENTEGRASYONU\
+        \
+        async function loadModel() \{\
+            try \{\
+                // Model linki ve metadata linki\
+                const modelURL = MODEL_URL;\
+                const metadataURL = modelURL.replace('model.json', 'metadata.json');\
+\
+                document.getElementById('camera-status').innerText = 'AI Modeli y\'fckleniyor...';\
+\
+                // Modeli y\'fckle\
+                model = await tmImage.load(modelURL, metadataURL);\
+                maxPredictions = model.getTotalClasses();\
+                document.getElementById('camera-status').innerText = 'Model Ba\uc0\u351 ar\u305 yla Y\'fcklendi! Kameray\u305  a\'e7abilirsiniz.';\
+            \} catch (error) \{\
+                console.error("Model y\'fcklenirken hata olu\uc0\u351 tu:", error);\
+                document.getElementById('camera-status').innerText = 'HATA: AI Modeli y\'fcklenemedi. Linkinizi kontrol edin. (404 hatas\uc0\u305  kesinlikle linkin hatal\u305  oldu\u287 unu g\'f6sterir!)';\
+            \}\
+        \}\
+\
+        async function initCamera() \{\
+            if (!model) \{\
+                document.getElementById('camera-status').innerText = 'Model hen\'fcz y\'fcklenmedi, l\'fctfen bekleyin.';\
+                await loadModel();\
+                if (!model) return;\
+            \}\
+            \
+            try \{\
+                // Kamera ve Canvas elemanlar\uc0\u305 n\u305  al\
+                const videoElement = document.getElementById('webcam');\
+                const initialMessage = document.getElementById('initial-message');\
+                \
+                // G\'f6r\'fcnt\'fc boyutlar\uc0\u305 n\u305  ayarla (Modelin bekledi\u287 i boyut)\
+                videoElement.width = size;\
+                videoElement.height = size;\
+\
+                // Teachable Machine Webcam s\uc0\u305 n\u305 f\u305  ile kameray\u305  ba\u351 lat\
+                webcam = new tmImage.Webcam(size, size, videoElement); \
+                await webcam.setup(); // Kamera iznini iste ve ba\uc0\u351 lat\
+                webcam.play();\
+\
+                // UI G\'fcncellemeleri\
+                initialMessage.style.display = 'none';\
+                videoElement.style.display = 'block';\
+                document.getElementById('camera-init-btn').style.display = 'none';\
+                document.getElementById('camera-stop-btn').style.display = 'block';\
+                document.getElementById('label-container').style.display = 'block';\
+                document.getElementById('camera-status').innerText = 'Canl\uc0\u305  Analiz Ba\u351 lat\u305 ld\u305 ...';\
+\
+                window.requestAnimationFrame(loop);\
+\
+            \} catch (error) \{\
+                console.error("Kamera ba\uc0\u351 lat\u305 lamad\u305 :", error);\
+                document.getElementById('camera-status').innerText = 'HATA: Kameraya eri\uc0\u351 ilemedi veya izin verilmedi. Taray\u305 c\u305  veya Mac ayarlar\u305 n\u305 z\u305  kontrol edin.';\
+            \}\
+        \}\
+        \
+        function stopCamera() \{\
+            if (webcam && webcam.streaming) \{\
+                webcam.stop();\
+                const videoElement = document.getElementById('webcam');\
+                videoElement.style.display = 'none';\
+                document.getElementById('initial-message').style.display = 'block';\
+                document.getElementById('camera-init-btn').style.display = 'block';\
+                document.getElementById('camera-stop-btn').style.display = 'none';\
+                document.getElementById('label-container').style.display = 'none';\
+                document.getElementById('camera-status').innerText = 'Analiz durduruldu.';\
+            \}\
+        \}\
+\
+        async function loop() \{\
+            if (webcam && webcam.playing) \{\
+                webcam.update(); // G\'f6r\'fcnt\'fcy\'fc g\'fcncelle\
+                await predict();\
+                window.requestAnimationFrame(loop);\
+            \}\
+        \}\
+\
+        async function predict() \{\
+            if (!model || !webcam || !webcam.canvas) return;\
+            \
+            // Tahmin yap\
+            const prediction = await model.predict(webcam.canvas);\
+            \
+            let html = '';\
+            // \uc0\u304 lk 3 sonucu g\'f6ster\
+            prediction.sort((a, b) => b.probability - a.probability);\
+\
+            // Sonu\'e7lar\uc0\u305  HTML'e ekle\
+            for (let i = 0; i < Math.min(3, prediction.length); i++) \{\
+                const probability = (prediction[i].probability * 100).toFixed(1);\
+\
+                html += `\
+                    <div class="prediction-item">\
+                        <span style="color: $\{i === 0 ? 'var(--gold)' : 'var(--light-text)'\}; font-weight: $\{i === 0 ? 'bold' : 'normal'\};">$\{prediction[i].className\}</span>\
+                        <span>% $\{probability\}</span>\
+                    </div>\
+                `;\
+            \}\
+            document.getElementById("label-container").innerHTML = html;\
+        \}\
+\
+        // G\'fcvenlik ama\'e7l\uc0\u305  `alert()` yerine \'f6zel modal kullan\
+        // Taray\uc0\u305 c\u305 daki alert() fonksiyonunu ge\'e7ersiz k\u305 lar\u305 z.\
+        window.alert = function(message) \{\
+            showCustomAlert(message);\
+        \};\
+        // window.confirm() de kullanm\uc0\u305 yoruz.\
+\
+    </script>\
+</body>\
+</html>}
